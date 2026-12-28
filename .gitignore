@@ -15,6 +15,9 @@ dist/
 # Environment
 .env
 
+# Generated images (OpenAI image API output)
+generated/
+
 # OS files
 .DS_Store
 
