@@ -63,11 +63,11 @@ def _(DATA_URL, USE_DB, os, pd):
         from sqlalchemy import create_engine, text
 
         _db_url = (
-            f"postgresql://{os.getenv('DB_USER', 'doadmin')}"
+            f"postgresql://{os.getenv('DB_USER', 'cpd_heli')}"
             f":{os.getenv('DB_PASSWORD')}"
-            f"@{os.getenv('DB_HOST', 'db-postgresql-nyc3-13586-do-user-12959197-0.j.db.ondigitalocean.com')}"
-            f":{os.getenv('DB_PORT', '25060')}"
-            f"/{os.getenv('DB_NAME', 'defaultdb')}"
+            f"@{os.getenv('DB_HOST', 'localhost')}"
+            f":{os.getenv('DB_PORT', '5432')}"
+            f"/{os.getenv('DB_NAME', 'cpd_helicopter')}"
             f"?sslmode={os.getenv('DB_SSLMODE', 'require')}"
         )
         _engine = create_engine(_db_url)
@@ -107,11 +107,11 @@ def _(DATA_URL, USE_DB, os, pd):
         from sqlalchemy import text as _text
 
         _db_url2 = (
-            f"postgresql://{os.getenv('DB_USER', 'doadmin')}"
+            f"postgresql://{os.getenv('DB_USER', 'cpd_heli')}"
             f":{os.getenv('DB_PASSWORD')}"
-            f"@{os.getenv('DB_HOST', 'db-postgresql-nyc3-13586-do-user-12959197-0.j.db.ondigitalocean.com')}"
-            f":{os.getenv('DB_PORT', '25060')}"
-            f"/{os.getenv('DB_NAME', 'defaultdb')}"
+            f"@{os.getenv('DB_HOST', 'localhost')}"
+            f":{os.getenv('DB_PORT', '5432')}"
+            f"/{os.getenv('DB_NAME', 'cpd_helicopter')}"
             f"?sslmode={os.getenv('DB_SSLMODE', 'require')}"
         )
         _engine2 = _ce(_db_url2)
