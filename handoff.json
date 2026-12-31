@@ -5,7 +5,7 @@
   "email": "hello@clehelicopterwatch.com",
   "repo": "github.com/jjcaine/cpd-helicopter",
   "hosted_on": "Vercel (auto-deploys on push to main)",
-  "database": "DigitalOcean managed PostgreSQL",
+  "database": "Self-hosted PostgreSQL 18 (tailnet-only)",
 
   "summary": "Civic advocacy site tracking Cleveland Police Department helicopter flights. Scrapes public ADS-B transponder data daily, stores in PostgreSQL, exports to Parquet, pre-processes into JSON, builds a static Astro site deployed on Vercel. The site presents flight data with interactive visualizations to make the case that CPD helicopter operations are a community nuisance.",
 
@@ -96,7 +96,7 @@
 
   "tech_stack": {
     "scraper": "Python 3.11+, Playwright, SQLAlchemy, psycopg2",
-    "database": "PostgreSQL on DigitalOcean (managed, SSL required)",
+    "database": "Self-hosted PostgreSQL 18, tailnet-only (SSL required)",
     "data": "Parquet via PyArrow, H3 for hex binning",
     "site": "Astro 6, Observable Plot (charts), deck.gl + MapLibre (map)",
     "hosting": "Vercel (static, auto-deploy on push)",

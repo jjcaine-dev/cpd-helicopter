@@ -13,11 +13,11 @@ TRACKED_AIRCRAFT = [
 
 # Database configuration
 DATABASE_CONFIG = {
-    'user': os.getenv('DB_USER', 'doadmin'),
+    'user': os.getenv('DB_USER', 'cpd_heli'),
     'password': os.getenv('DB_PASSWORD'),
-    'host': os.getenv('DB_HOST', 'db-postgresql-nyc3-13586-do-user-12959197-0.j.db.ondigitalocean.com'),
-    'port': os.getenv('DB_PORT', '25060'),
-    'database': os.getenv('DB_NAME', 'defaultdb'),
+    'host': os.getenv('DB_HOST', 'localhost'),
+    'port': os.getenv('DB_PORT', '5432'),
+    'database': os.getenv('DB_NAME', 'cpd_helicopter'),
     'sslmode': os.getenv('DB_SSLMODE', 'require')
 }
 

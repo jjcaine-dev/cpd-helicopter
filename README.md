@@ -232,6 +232,7 @@ Configure these in your repository settings (Settings → Secrets → Actions):
 - `DB_HOST` - Database host
 - `DB_PORT` - Database port
 - `DB_NAME` - Database name
+- `TS_OAUTH_CLIENT_ID` / `TS_OAUTH_SECRET` - Tailscale OAuth client (tag:ci) used to reach the tailnet-only database
 
 ## Development
 
@@ -280,10 +281,10 @@ cpd-helicopter/
 ### Data Flow
 
 ```
-adsb.lol daily globe_history archives → trace fetcher → PostgreSQL (DigitalOcean) → Parquet export → Git repo
+adsb.lol daily globe_history archives → trace fetcher → PostgreSQL (self-hosted, tailnet-only) → Parquet export → Git repo
 ```
 
-- **Source of truth:** PostgreSQL database hosted on DigitalOcean (managed, requires SSL)
+- **Source of truth:** self-hosted PostgreSQL 18, reachable only over Tailscale (SSL required)
 - **Public access layer:** Parquet files (`data/`) committed to the repo by the daily sync bot
 - **Analysis:** marimo notebook reads from DB (with credentials) or Parquet files (without)
 

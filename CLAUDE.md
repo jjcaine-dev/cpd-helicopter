@@ -18,7 +18,7 @@ CPD rotates between these helicopters — they don't fly simultaneously. Extende
 - **Language:** Python 3.11+
 - **Package manager:** uv
 - **Trace data:** adsb.lol daily `globe_history` GitHub releases (ODbL), streamed through `tar` (`src/trace_source.py`)
-- **Database:** PostgreSQL on DigitalOcean (managed, SSL required)
+- **Database:** self-hosted PostgreSQL 18, tailnet-only (SSL required); CI joins via tailscale/github-action
 - **ORM:** SQLAlchemy
 - **Data export:** Parquet files via PyArrow (committed to repo for public access)
 - **Notebooks:** marimo (auto-exported to ipynb)
@@ -49,10 +49,10 @@ PYTHONPATH=. uv run python scripts/export_data.py
 ## Architecture
 
 ```
-adsb.lol globe_history archives → trace fetcher → PostgreSQL (DigitalOcean) → Parquet export → Git repo
+adsb.lol globe_history archives → trace fetcher → PostgreSQL (self-hosted, tailnet-only) → Parquet export → Git repo
 ```
 
-- **Source of truth:** PostgreSQL database on DigitalOcean
+- **Source of truth:** self-hosted PostgreSQL 18 (tailnet-only)
 - **Public access:** Parquet files in `data/` committed daily by GitHub Actions bot
 - **Analysis:** marimo notebook in `notebooks/` (reads from DB or Parquet)
 
@@ -62,7 +62,7 @@ The daily sync workflow pushes "Update data export" commits, so local repo drift
 
 Two tables: `flights` (metadata; upsert matches overlapping time ranges per aircraft) and `flight_telemetry` (detailed position/altitude/speed points, FK to flights).
 
-Connection configured via `.env` file (see `.env.example`). Production uses DigitalOcean managed PostgreSQL with SSL. Tests use a local PostgreSQL instance (docker-compose.yml provided).
+Connection configured via `.env` file (see `.env.example`). Production is a self-hosted PostgreSQL 18 reachable only over Tailscale (SSL required); CI joins the tailnet as an ephemeral `tag:ci` node. Tests use a local PostgreSQL instance (docker-compose.yml provided).
 
 ## GitHub Actions Workflows
 
